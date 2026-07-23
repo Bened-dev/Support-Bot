@@ -3,7 +3,6 @@
 [![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![python-telegram-bot](https://img.shields.io/badge/python--telegram--bot-v20%2B-26A5E4?logo=telegram&logoColor=white)](https://github.com/python-telegram-bot/python-telegram-bot)
 [![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A Telegram-based help desk that connects customers with live support agents — with a keyword auto-reply layer, full conversation archiving, and operator ratings.
 
@@ -23,7 +22,6 @@ Built with [python-telegram-bot](https://github.com/python-telegram-bot/python-t
 - [Running the bot](#running-the-bot)
 - [Logging](#logging)
 - [Security](#security)
-- [License](#license)
 
 ---
 
@@ -112,7 +110,6 @@ Support-Bot/
 ├── support_bot.py     # The whole bot: handlers, database access, HTML export
 ├── requirements.txt   # Python dependencies
 ├── .gitignore         # Keeps secrets and log files out of git
-├── LICENSE
 └── README.md
 ```
 
@@ -241,9 +238,3 @@ This bot handles personal data — phone numbers and complete support transcript
 - **Do not expose MySQL to the internet.** Keep port 3306 behind a firewall, VPN or SSH tunnel and grant the bot user only the privileges it needs.
 
 - **Transcripts are personal data.** Consider your retention policy and applicable privacy law (GDPR and similar) before archiving conversations indefinitely.
-
----
-
-## License
-
-Released under the MIT License. See [`LICENSE`](LICENSE) for details.
