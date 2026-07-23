@@ -1,4 +1,9 @@
-# Telegram Support Bot
+# Support Bot
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![python-telegram-bot](https://img.shields.io/badge/python--telegram--bot-v20%2B-26A5E4?logo=telegram&logoColor=white)](https://github.com/python-telegram-bot/python-telegram-bot)
+[![MySQL](https://img.shields.io/badge/MySQL-MariaDB-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A Telegram-based help desk that connects customers with live support agents — with a keyword auto-reply layer, full conversation archiving, and operator ratings.
 
@@ -11,6 +16,7 @@ Built with [python-telegram-bot](https://github.com/python-telegram-bot/python-t
 - [Features](#features)
 - [How it works](#how-it-works)
 - [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [Database](#database)
@@ -63,23 +69,23 @@ Every client has a `support_status` that drives the whole lifecycle:
 
 ```mermaid
 flowchart TD
-    A[/start] --> B{Known user?}
-    B -- No --> C[Share phone number]
-    C --> D[status 3: describe your question]
-    B -- Yes --> D
-    D --> E{Keyword match?}
-    E -- Yes --> F[Auto-reply + 👍/👎]
-    F -- Solved --> G[Done]
-    F -- Not solved --> H[status 1: queued]
-    E -- No --> H
-    H --> I[Managers notified]
-    I --> J[Manager claims request]
-    J --> K[status 2: live chat]
-    K --> L{Manager action}
-    L -- Transfer --> K
-    L -- End --> M[status 3 + rating prompt]
-    M --> N[Rating + optional comment]
-    N --> O[Archived]
+    A["/start"] --> B{"Known user?"}
+    B -->|No| C["Share phone number"]
+    C --> D["status 3 - describe your question"]
+    B -->|Yes| D
+    D --> E{"Keyword match?"}
+    E -->|Yes| F["Auto-reply sent"]
+    F -->|Solved| G["Done"]
+    F -->|"Not solved"| H["status 1 - queued"]
+    E -->|No| H
+    H --> I["Managers notified"]
+    I --> J["Manager claims request"]
+    J --> K["status 2 - live chat"]
+    K --> L{"Manager action"}
+    L -->|Transfer| K
+    L -->|End| M["status 3 + rating prompt"]
+    M --> N["Rating + comment"]
+    N --> O["Archived"]
 ```
 
 Conversations are stored as a single running transcript per dialogue, which is what makes the archive and client-history HTML exports possible.
@@ -99,11 +105,26 @@ Conversations are stored as a single running transcript per dialogue, which is w
 
 ---
 
+## Project structure
+
+```
+Support-Bot/
+├── support_bot.py     # The whole bot: handlers, database access, HTML export
+├── requirements.txt   # Python dependencies
+├── .gitignore         # Keeps secrets and log files out of git
+├── LICENSE
+└── README.md
+```
+
+The bot is deliberately a single self-contained module — every handler, all database access and the HTML transcript export live in `support_bot.py`, so there is nothing to wire up beyond the config block at the top of the file.
+
+---
+
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+git clone https://github.com/Bened-dev/Support-Bot.git
+cd Support-Bot
 
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
